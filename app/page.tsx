@@ -21,7 +21,7 @@ export default function Home() {
             selectedCategory={selectedCategory}
             onCategoryChange={setSelectedCategory}
           />
-          <ProductSort value={sortOption} onValueChange={setSortOption} />
+          <ProductSort value={sortOption} onValueChange={(value) => setSortOption(value as SortOption)} />
         </div>
       </div>
 
