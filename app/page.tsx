@@ -5,11 +5,12 @@ import { ProductGrid } from "@/components/product-grid";
 import { ProductFilters } from "@/components/product-filters";
 import { ProductSort } from "@/components/product-sort";
 import { SearchBar } from "@/components/search-bar";
+import type { SortOption } from "@/lib/types";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [sortOption, setSortOption] = useState("name-asc");
+  const [sortOption, setSortOption] = useState<SortOption>("name-asc");
 
   return (
     <div className="space-y-8">
@@ -23,7 +24,7 @@ export default function Home() {
           <ProductSort value={sortOption} onValueChange={setSortOption} />
         </div>
       </div>
-      
+
       <ProductGrid
         searchQuery={searchQuery}
         category={selectedCategory}
