@@ -7,13 +7,24 @@ export interface Product {
   ingredients_text: string;
   nutrition_grades: string;
   nutriments: {
-    energy_100g: number;
-    fat_100g: number;
-    carbohydrates_100g: number;
-    proteins_100g: number;
-    salt_100g: number;
+    energy_100g?: number;
+    fat_100g?: number;
+    carbohydrates_100g?: number;
+    proteins_100g?: number;
+    salt_100g?: number;
   };
   labels: string[];
+}
+
+export interface ProductDetails {
+  code: string;
+  product_name?: string;
+  image_url?: string;
+  brands?: string;
+  ingredients_text?: string;
+  categories?: string;
+  nutrition_grades?: string;
+  nutriments?: Record<string, number | string | undefined>;
 }
 
 export interface ProductsResponse {
